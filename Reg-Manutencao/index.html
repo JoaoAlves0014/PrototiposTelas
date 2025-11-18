@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registro de Manutenção (Ordem de Serviço) - Protótipo</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Registro de Manutenção (OS)</h1>
+    <form id="osForm" class="form">
+      <div class="form-grid">
+        <label class="field">
+          <span>ID OS</span>
+          <input type="text" name="idOS" id="idOS" placeholder="Ex: OS-20251118-001">
+        </label>
+        <label class="field">
+          <span>Veículo</span>
+          <input list="veiculosList" id="vehicle" name="vehicle" placeholder="Placa ou descrição">
+          <datalist id="veiculosList"></datalist>
+        </label>
+        <label class="field">
+          <span>Mecânico</span>
+          <input list="mecanicosList" id="mechanic" name="mechanic" placeholder="Selecione o mecânico">
+          <datalist id="mecanicosList"></datalist>
+        </label>
+        <label class="field">
+          <span>Data Início</span>
+          <input type="date" id="startDate" name="startDate">
+        </label>
+        <label class="field">
+          <span>Data Fim</span>
+          <input type="date" id="endDate" name="endDate">
+        </label>
+        <label class="field">
+          <span>Status</span>
+          <select id="status" name="status">
+            <option value="Aberta">Aberta</option>
+            <option value="EmProgresso">Em Progresso</option>
+            <option value="Fechada">Fechada</option>
+          </select>
+        </label>
+        <label class="field full">
+          <span>Observações</span>
+          <textarea id="observations" name="observations" rows="3" placeholder="Anotações da manutenção"></textarea>
+        </label>
+      </div>
+
+  <h2>Itens da Manutenção</h2>
+  <div id="itemsContainer" class="items-list"></div>
+      <div style="margin-top:8px;display:flex;gap:8px">
+        <button type="button" id="addItemBtn" class="btn secondary">+ Adicionar Item</button>
+        <button type="button" id="calcTotalBtn" class="btn">Calcular Total</button>
+      </div>
+
+      <div id="totalBox" style="margin-top:12px;font-weight:700">Total: R$ <span id="totalValue">0.00</span></div>
+
+      <div id="formMessages" aria-live="polite"></div>
+      <div class="actions">
+        <button type="button" id="cancelBtn" class="btn secondary">Cancelar</button>
+        <button type="submit" class="btn primary">Salvar OS</button>
+      </div>
+    </form>
+  </main>
+  <script src="js/reg-manutencao.js"></script>
+</body>
+</html>

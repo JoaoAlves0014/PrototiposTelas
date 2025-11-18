@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Histórico de Manutenções - Protótipo</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Histórico de Manutenções</h1>
+
+    <section style="margin-bottom:16px">
+      <label style="display:block;margin-bottom:8px"><strong>Buscar por veículo (placa):</strong></label>
+      <input type="text" id="searchPlate" placeholder="Digite a placa (ex: ABC-1234)">
+      <button id="searchBtn" class="btn">Buscar</button>
+      <button id="resetBtn" class="btn secondary">Limpar</button>
+    </section>
+
+    <section>
+      <table id="osTable" style="width:100%;border-collapse:collapse">
+        <thead>
+          <tr style="text-align:left;border-bottom:1px solid #e6e9ef">
+            <th>ID</th><th>Veículo</th><th>Mecânico</th><th>Início</th><th>Fim</th><th>Status</th><th>Total</th><th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="osTBody"></tbody>
+      </table>
+    </section>
+
+    <!-- Modal de detalhes -->
+    <div id="detailModal" class="modal" aria-hidden="true">
+      <div class="modal-content">
+        <h3>Detalhes da OS <span id="detailId"></span></h3>
+        <div id="detailBody"></div>
+        <div style="display:flex;justify-content:flex-end;margin-top:12px">
+          <button id="closeDetail" class="btn secondary">Fechar</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+  <script src="js/historico.js"></script>
+</body>
+</html>

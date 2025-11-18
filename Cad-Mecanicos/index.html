@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastro de Mecânico - Protótipo</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Cadastro de Mecânico</h1>
+    <form id="mechanicForm" class="form">
+      <div class="form-grid">
+        <label class="field">
+          <span>ID Funcional *</span>
+          <input type="text" name="idFuncional" id="idFuncional" placeholder="Ex: M001" required>
+          <div class="error" id="idFuncionalError"></div>
+        </label>
+        <label class="field">
+          <span>Nome *</span>
+          <input type="text" name="name" id="name" placeholder="Nome completo" required>
+          <div class="error" id="nameError"></div>
+        </label>
+        <label class="field">
+          <span>Especialidade</span>
+          <input type="text" name="specialty" id="specialty" placeholder="Ex: Suspensão, Motor">
+        </label>
+        <label class="field">
+          <span>Telefone</span>
+          <input type="text" name="phone" id="phone" placeholder="(11) 9xxxx-xxxx">
+        </label>
+        <label class="field full">
+          <span>Observações</span>
+          <textarea name="notes" id="notes" rows="3" placeholder="Observações sobre o mecânico"></textarea>
+        </label>
+      </div>
+
+      <div id="formMessages" aria-live="polite"></div>
+      <div class="actions">
+        <button type="button" id="cancelBtn" class="btn secondary">Cancelar</button>
+        <button type="submit" class="btn primary">Salvar</button>
+      </div>
+    </form>
+  </main>
+  <script src="js/mecanicos.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastro de Veículo - Protótipo</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Cadastro de Veículo</h1>
+    <form id="vehicleForm" class="form">
+      <div class="form-grid">
+        <label class="field">
+          <span>Placa *</span>
+          <input type="text" name="plate" id="plate" placeholder="ABC-1234" required>
+        </label>
+        <label class="field">
+          <span>Marca *</span>
+          <input type="text" name="brand" id="brand" placeholder="Ex: Toyota" required>
+        </label>
+        <label class="field">
+          <span>Modelo *</span>
+          <input type="text" name="model" id="model" placeholder="Ex: Corolla" required>
+        </label>
+        <label class="field">
+          <span>Ano *</span>
+          <input type="number" name="year" id="year" placeholder="2023" min="1900" max="2100" required>
+        </label>
+        <label class="field">
+          <span>Cor</span>
+          <input type="text" name="color" id="color" placeholder="Ex: Prata">
+        </label>
+        <label class="field">
+          <span>Quilometragem</span>
+          <input type="number" name="mileage" id="mileage" placeholder="Km" min="0">
+        </label>
+        <label class="field full">
+          <span>Proprietário</span>
+          <div style="display:flex;gap:8px;align-items:center">
+            <input list="clientsList" type="text" name="owner" id="owner" placeholder="Escolha ou cadastre um cliente">
+            <datalist id="clientsList"></datalist>
+            <input type="hidden" id="ownerId" name="ownerId">
+            <button type="button" id="newClientBtn" class="btn secondary" style="padding:6px 10px">+ Novo Cliente</button>
+          </div>
+          <div class="error" id="ownerError"></div>
+        </label>
+        <label class="field full">
+          <span>Observações</span>
+          <textarea name="notes" id="notes" rows="4" placeholder="Ex: Revisado, sinistro..."></textarea>
+        </label>
+        <label class="field image-field">
+          <span>Foto do veículo</span>
+          <input type="file" name="photo" id="photo" accept="image/*">
+          <div id="preview" class="preview">Nenhuma imagem</div>
+        </label>
+      </div>
+
+      <div id="formMessages" aria-live="polite"></div>
+
+      <div class="actions">
+        <button type="button" id="cancelBtn" class="btn secondary">Cancelar</button>
+        <button type="submit" class="btn primary">Salvar</button>
+      </div>
+    </form>
+  </main>
+  <!-- Modal de cadastro rápido de cliente -->
+  <div id="clientModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <h3>Cadastrar Cliente</h3>
+      <form id="clientForm">
+        <label class="field"><span>Nome</span><input type="text" id="clientName" required></label>
+        <label class="field"><span>Telefone</span><input type="text" id="clientPhone"></label>
+        <label class="field"><span>CPF</span><input type="text" id="clientCpf"></label>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+          <button type="button" id="closeClientModal" class="btn secondary">Cancelar</button>
+          <button type="submit" class="btn primary">Salvar Cliente</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
